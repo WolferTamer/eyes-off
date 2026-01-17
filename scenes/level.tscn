@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://df7ieeui421iu"]
+
+[ext_resource type="PackedScene" uid="uid://bhr5m5svfhlur" path="res://scenes/player.tscn" id="1_2q6dc"]
+[ext_resource type="Texture2D" uid="uid://ckqqvaa1ikihh" path="res://icon.svg" id="2_w7c3h"]
+
+[node name="Level" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_2q6dc")]
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+
+[node name="Icon" type="Sprite2D" parent="."]
+position = Vector2(396, 90)
+texture = ExtResource("2_w7c3h")
+
+[node name="ShotContainer" type="Node2D" parent="."]
