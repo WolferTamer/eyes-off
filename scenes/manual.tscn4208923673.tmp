@@ -1,0 +1,44 @@
+[gd_scene load_steps=2 format=3 uid="uid://7oixqsp8in3a"]
+
+[ext_resource type="Script" uid="uid://cv1ntfiu0g3rj" path="res://scripts/manual.gd" id="1_a20xc"]
+
+[node name="Manual" type="HBoxContainer"]
+offset_right = 300.0
+offset_bottom = 500.0
+alignment = 1
+script = ExtResource("1_a20xc")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="CenterContainer"]
+layout_mode = 2
+text = "Left
+"
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+ratio = 0.7072
+
+[node name="ColorRect" type="ColorRect" parent="AspectRatioContainer"]
+layout_mode = 2
+color = Color(0.9999991, 0.9969353, 0.8115095, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="AspectRatioContainer"]
+layout_mode = 2
+bbcode_enabled = true
+text = "This is the text
+"
+
+[node name="CenterContainer2" type="CenterContainer" parent="."]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="CenterContainer2"]
+layout_mode = 2
+text = "Right
+"
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="pressed" from="CenterContainer/Button" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="CenterContainer2/Button" to="." method="_on_forward_pressed"]

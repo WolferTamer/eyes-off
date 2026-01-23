@@ -1,7 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://dsrbd0pwd6oxb"]
+[gd_scene load_steps=10 format=3 uid="uid://dsrbd0pwd6oxb"]
 
 [ext_resource type="Texture2D" uid="uid://ljfvwuwxfdsv" path="res://assets/sprites/enemy-template.png" id="1_7p1mj"]
 [ext_resource type="Script" uid="uid://dqhl4ycitwhjt" path="res://scripts/enemy.gd" id="1_md0e3"]
+[ext_resource type="Texture2D" uid="uid://ced3oslsh8nvm" path="res://assets/sprites/arclight.png" id="3_4ra3w"]
+[ext_resource type="AudioStream" uid="uid://bxwcbkc8og3fq" path="res://assets/audio/alien-scream.wav" id="4_5uy6h"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_md0e3"]
 atlas = ExtResource("1_7p1mj")
@@ -46,6 +48,7 @@ animations = [{
 radius = 24.083189
 
 [node name="Enemy" type="CharacterBody2D"]
+collision_layer = 5
 script = ExtResource("1_md0e3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
@@ -60,7 +63,26 @@ shape = SubResource("CircleShape2D_xwavj")
 collision_mask = 8
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D"]
-polygon = PackedVector2Array(0, 0, 500, 250, 500, -250)
+polygon = PackedVector2Array(0, 0, 500, 500, 500, -500)
 
 [node name="Line2D" type="Line2D" parent="."]
 points = PackedVector2Array(117, 16, 40, 14)
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(0.972549, 0.972549, 0.33333334, 1)
+shadow_enabled = true
+texture = ExtResource("3_4ra3w")
+texture_scale = 5.0
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[node name="Scream" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_5uy6h")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+debug_enabled = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,8 +1,284 @@
-[gd_scene load_steps=6 format=3 uid="uid://df7ieeui421iu"]
+[gd_scene load_steps=26 format=4 uid="uid://df7ieeui421iu"]
 
 [ext_resource type="PackedScene" uid="uid://bhr5m5svfhlur" path="res://scenes/player.tscn" id="1_2q6dc"]
 [ext_resource type="Texture2D" uid="uid://ckqqvaa1ikihh" path="res://icon.svg" id="2_w7c3h"]
 [ext_resource type="PackedScene" uid="uid://dsrbd0pwd6oxb" path="res://scenes/enemy.tscn" id="3_w8frs"]
+[ext_resource type="PackedScene" uid="uid://caufk2rfd1ho3" path="res://scenes/repair_ui.tscn" id="4_mx8sn"]
+[ext_resource type="Texture2D" uid="uid://dw5xukluf0bv4" path="res://assets/2D Pixel Dungeon Asset Pack/character and tileset/Dungeon_Tileset.png" id="5_ppgk2"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ppgk2"]
+polygon = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_2r41h"]
+vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_klq6b"]
+vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ppgk2"]
+vertices = PackedVector2Array(8, -3.234375, 8, 8, -3.0546875, 8, -3.0546875, -3.4140625)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(8, 8, 8, -3.2374573, -3.057599, -3.4173164, -3.057598, 8)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_b121j"]
+vertices = PackedVector2Array(8, 8, -3.0546875, 8, -3.0546875, -8, 8, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(8, -8, 8, 8, -3.057598, 8, -3.057598, -8)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_olg7q"]
+vertices = PackedVector2Array(8, 3.234375, -3.0546875, 3.4140625, -3.0546875, -8, 8, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(8, -8, 8, 3.2374573, -3.057599, 3.4173164, -3.057598, -8)])
+agent_radius = 0.0
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_2r41h"]
+polygon = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_64w2a"]
+vertices = PackedVector2Array(8, 8, -8, 8, -8, -3.0546875, 8, -3.0546875)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, 8, 8, 8, 8, -3.057598, -8, -3.057598)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_8c41q"]
+vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_fpun6"]
+vertices = PackedVector2Array(8, 3.0546875, -8, 3.0546875, -8, -8, 8, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 8, -8, 8, 3.057598, -8, 3.057598)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_wc255"]
+vertices = PackedVector2Array(8, 3.0546875, -8, 3.0546875, -8, -8, 8, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 8, -8, 8, 3.057598, -8, 3.057598)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_arp2o"]
+vertices = PackedVector2Array(3.234375, 8, -8, 8, -8, -3.0546875, 3.4140625, -3.0546875)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, 8, 3.2374573, 8, 3.4173164, -3.057599, -8, -3.057598)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ux5qa"]
+vertices = PackedVector2Array(3.0546875, 8, -8, 8, -8, -8, 3.0546875, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, 8, -8, -8, 3.057598, -8, 3.057598, 8)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_82cfe"]
+vertices = PackedVector2Array(3.0546875, 3.4140625, -8, 3.234375, -8, -8, 3.0546875, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, -8, 3.2374573, 3.057599, 3.4173164, 3.057598, -8)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_t1rx8"]
+vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_8iemx"]
+vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)])
+agent_radius = 0.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_64w2a"]
+texture = ExtResource("5_ppgk2")
+0:0/0 = 0
+0:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_ppgk2")
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 8, -8, -8, -8, -8, 8, 8, 8)
+1:0/0 = 0
+1:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_ppgk2")
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 8, -8, -8, -8, -8, 8, 8, 8)
+2:0/0 = 0
+2:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_ppgk2")
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 8, -8, -8, -8, -8, 8, 8, 8)
+3:0/0 = 0
+3:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_ppgk2")
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 8, -8, -8, -8, -8, 8, 8, 8)
+4:0/0 = 0
+4:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_2r41h")
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 8, -8, -8, -8, -8, 8, 8, 8)
+5:0/0 = 0
+5:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_2r41h")
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 8, -8, -8, -8, -8, 8, 8, 8)
+6:0/0 = 0
+6:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_t1rx8")
+7:0/0 = 0
+7:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_t1rx8")
+8:0/0 = 0
+8:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_t1rx8")
+9:0/0 = 0
+9:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_t1rx8")
+0:1/0 = 0
+0:1/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_ppgk2")
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 8, -8, -8, -8, -8, 8, 8, 8)
+1:1/0 = 0
+1:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ppgk2")
+2:1/0 = 0
+2:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_64w2a")
+3:1/0 = 0
+3:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_64w2a")
+4:1/0 = 0
+4:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_arp2o")
+5:1/0 = 0
+5:1/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_2r41h")
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 8, -8, -8, -8, -8, 8, 8, 8)
+6:1/0 = 0
+6:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_t1rx8")
+7:1/0 = 0
+7:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_t1rx8")
+8:1/0 = 0
+8:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_t1rx8")
+9:1/0 = 0
+9:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_t1rx8")
+0:2/0 = 0
+0:2/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_ppgk2")
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 8, -8, -8, -8, -8, 8, 8, 8)
+1:2/0 = 0
+1:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_b121j")
+2:2/0 = 0
+2:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_8c41q")
+3:2/0 = 0
+3:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_8c41q")
+4:2/0 = 0
+4:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ux5qa")
+5:2/0 = 0
+5:2/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_2r41h")
+5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 8, -8, -8, -8, -8, 8, 8, 8)
+6:2/0 = 0
+6:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_t1rx8")
+7:2/0 = 0
+7:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_t1rx8")
+8:2/0 = 0
+8:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_t1rx8")
+9:2/0 = 0
+9:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_t1rx8")
+0:3/0 = 0
+0:3/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_ppgk2")
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 8, -8, -8, -8, -8, 8, 8, 8)
+1:3/0 = 0
+1:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_olg7q")
+2:3/0 = 0
+2:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_fpun6")
+3:3/0 = 0
+3:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_wc255")
+4:3/0 = 0
+4:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_82cfe")
+5:3/0 = 0
+5:3/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_2r41h")
+5:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 8, -8, -8, -8, -8, 8, 8, 8)
+6:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+0:4/0 = 0
+0:4/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_ppgk2")
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 8, -8, -8, -8, -8, 8, 8, 8)
+1:4/0 = 0
+1:4/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_2r41h")
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 8, -8, -8, -8, -8, 8, 8, 8)
+2:4/0 = 0
+2:4/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_2r41h")
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 8, -8, -8, -8, -8, 8, 8, 8)
+3:4/0 = 0
+3:4/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_2r41h")
+3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 8, -8, -8, -8, -8, 8, 8, 8)
+4:4/0 = 0
+4:4/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_2r41h")
+4:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 8, -8, -8, -8, -8, 8, 8, 8)
+5:4/0 = 0
+5:4/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_2r41h")
+5:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 8, -8, -8, -8, -8, 8, 8, 8)
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+9:4/0 = 0
+0:5/0 = 0
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 8, -8, -8, -8, -8, 8, 8, 8)
+1:5/0 = 0
+1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 8, -8, -8, -8, -8, 8, 8, 8)
+2:5/0 = 0
+2:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 8, -8, -8, -8, -8, 8, 8, 8)
+3:5/0 = 0
+3:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 8, -8, -8, -8, -8, 8, 8, 8)
+4:5/0 = 0
+4:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 8, -8, -8, -8, -8, 8, 8, 8)
+5:5/0 = 0
+5:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 8, -8, -8, -8, -8, 8, 8, 8)
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+9:5/0 = 0
+0:6/0 = 0
+0:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_2r41h")
+1:6/0 = 0
+1:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_2r41h")
+2:6/0 = 0
+2:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_2r41h")
+3:6/0 = 0
+3:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_2r41h")
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+9:6/0 = 0
+0:7/0 = 0
+0:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_klq6b")
+1:7/0 = 0
+1:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_klq6b")
+2:7/0 = 0
+2:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_klq6b")
+3:7/0 = 0
+3:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_klq6b")
+4:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+7:7/0 = 0
+8:7/0 = 0
+9:7/0 = 0
+9:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_8iemx")
+0:8/0 = 0
+1:8/0 = 0
+2:8/0 = 0
+3:8/0 = 0
+4:8/0 = 0
+5:8/0 = 0
+6:8/0 = 0
+7:8/0 = 0
+8:8/0 = 0
+9:8/0 = 0
+0:9/0 = 0
+1:9/0 = 0
+2:9/0 = 0
+3:9/0 = 0
+4:9/0 = 0
+5:9/0 = 0
+6:9/0 = 0
+7:9/0 = 0
+8:9/0 = 0
+9:9/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_fpun6"]
+occlusion_layer_0/light_mask = 1
+physics_layer_0/collision_layer = 3
+navigation_layer_0/layers = 1
+sources/0 = SubResource("TileSetAtlasSource_64w2a")
 
 [sub_resource type="Curve2D" id="Curve2D_w7c3h"]
 _data = {
@@ -14,6 +290,11 @@ point_count = 3
 size = Vector2(130, 131)
 
 [node name="Level" type="Node2D"]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+scale = Vector2(5, 5)
+tile_map_data = PackedByteArray("AAADAAIAAAAGAAEAAAACAAEAAAAIAAIAAAABAAAAAAAJAAEAAAAAAAAAAAAGAAEAAAD/////AAAJAAAAAAD+//7/AAAGAAEAAAD9//7/AAAGAAEAAAD9////AAAJAAAAAAD9/wAAAAAGAAEAAAD+/wEAAAAJAAIAAAD//wEAAAAJAAEAAAAAAAEAAAAIAAEAAAABAAEAAAAHAAEAAAACAAAAAAAHAAEAAAACAP//AAAGAAAAAAACAP7/AAAGAAAAAAABAP7/AAAGAAIAAAAAAP7/AAAGAAIAAAD///7/AAAIAAAAAAD+////AAAHAAEAAAD9/wEAAAAJAAIAAAD+/wIAAAAGAAAAAAD//wIAAAAHAAEAAAABAP//AAAIAAEAAAAAAP//AAAJAAAAAAD+/wAAAAAHAAEAAAD8/wAAAAAIAAEAAAD8/wEAAAAJAAIAAAD7/wEAAAAGAAAAAAD8/wIAAAAIAAEAAAD9/wIAAAAIAAAAAAD//wAAAAAGAAEAAAD7/wAAAAAHAAEAAAD7/wIAAAAGAAEAAAAAAAIAAAAHAAIAAAABAAIAAAAGAAEAAAACAAIAAAAJAAAAAAADAAEAAAAIAAIAAAADAAAAAAAHAAIAAAADAP//AAAIAAAAAAD8//7/AAAIAAEAAAD7////AAAJAAIAAAAEAAEAAAAJAAIAAAAEAAAAAAAGAAAAAAAEAP//AAAIAAIAAAADAP7/AAAGAAAAAAACAP3/AAAGAAAAAAABAP3/AAAGAAEAAAAAAP3/AAAGAAAAAAD///3/AAAHAAIAAAD+//z/AAACAAAAAAD9//z/AAADAAAAAAD9//3/AAAIAAAAAAD8//3/AAAHAAAAAAD7//3/AAAGAAEAAAD7//7/AAAHAAIAAAD6//7/AAAJAAEAAAD6////AAAIAAAAAAD6/wAAAAAGAAEAAAD6/wEAAAAIAAEAAAAFAAAAAAAIAAAAAAAFAP//AAACAAEAAAAEAP7/AAAIAAAAAAAEAP3/AAAHAAAAAAADAP3/AAAHAAEAAAACAPz/AAACAAAAAAABAPz/AAACAAAAAAAAAPz/AAACAAAAAAD///z/AAADAAAAAAD+//3/AAAJAAIAAAD8////AAAGAAIAAAD8//z/AAACAAAAAAD7//z/AAADAAAAAAD6//z/AAABAAAAAAD5//z/AAAGAAIAAAD5//3/AAAGAAAAAAD5//7/AAAJAAIAAAD5////AAAHAAAAAAD5/wAAAAAAAAAAAAD5/wEAAAAAAAMAAAD5/wIAAAAAAAMAAAD6/wIAAAAGAAEAAAD5/wMAAAAAAAQAAAD6/wMAAAADAAQAAAD7/wMAAAADAAQAAAD8/wMAAAACAAQAAAAEAAIAAAAJAAEAAAAFAAIAAAAEAAQAAAAGAAIAAAAEAAQAAAAFAAEAAAACAAMAAAAGAAAAAAAJAAIAAAAGAP//AAACAAEAAAAGAP3/AAAIAAIAAAAGAPz/AAAJAAEAAAAFAPz/AAADAAAAAAAEAPz/AAADAAAAAAADAPz/AAADAAAAAAAFAP3/AAAHAAAAAAD6//3/AAAJAAIAAAAGAAEAAAADAAMAAAAHAAIAAAABAAQAAAAIAAIAAAAEAAQAAAAJAAIAAAABAAQAAAAKAAIAAAAEAAQAAAAHAP//AAADAAEAAAAHAAAAAAAGAAAAAAAHAAEAAAACAAMAAAAIAP//AAADAAEAAAAIAAAAAAAJAAIAAAAIAAEAAAADAAMAAAAJAP//AAACAAEAAAAJAAAAAAAJAAEAAAAJAAEAAAADAAMAAAAKAP//AAADAAEAAAAKAAAAAAAGAAAAAAAKAAEAAAACAAMAAAALAP//AAADAAEAAAALAAAAAAAJAAIAAAALAAEAAAAJAAIAAAAMAP//AAADAAEAAAAMAAAAAAAHAAEAAAAMAAEAAAAJAAAAAAANAP//AAAIAAIAAAANAAAAAAAHAAEAAAANAAEAAAAIAAIAAAAOAP//AAAGAAEAAAAOAAAAAAAGAAEAAAAOAAEAAAAHAAIAAAAPAP//AAAIAAIAAAAPAAAAAAAIAAAAAAAPAAEAAAAGAAEAAAAQAP//AAAGAAAAAAAQAAAAAAAJAAIAAAAQAAEAAAAHAAAAAAARAP//AAAJAAIAAAARAAAAAAAIAAIAAAARAAEAAAAGAAIAAAASAP//AAAGAAIAAAASAAAAAAAIAAEAAAASAAEAAAAHAAEAAAAIAOz/AAAIAAEAAAAIAO3/AAAJAAAAAAAIAO7/AAAIAAcAAAAIAO//AAAIAAcAAAAIAPD/AAAIAAcAAAAIAPH/AAAEAAAAAAAIAPL/AAADAAEAAAAIAPP/AAACAAMAAAAIAPT/AAACAAQAAAAIAPX/AAAIAAcAAAAIAPb/AAAIAAcAAAAIAPf/AAAIAAcAAAAIAPj/AAAIAAcAAAAIAPn/AAAIAAcAAAAIAPr/AAAIAAcAAAAIAPv/AAAIAAcAAAAIAPz/AAAJAAAAAAAIAP3/AAAGAAAAAAAIAP7/AAAIAAIAAAAJAOz/AAAHAAAAAAAJAO3/AAAHAAAAAAAJAO7/AAAIAAcAAAAJAO//AAAIAAcAAAAJAPD/AAAIAAcAAAAJAPH/AAAEAAAAAAAJAPL/AAADAAEAAAAJAPP/AAACAAMAAAAJAPT/AAAEAAQAAAAJAPX/AAAIAAcAAAAJAPb/AAAIAAcAAAAJAPf/AAAIAAcAAAAJAPj/AAAIAAcAAAAJAPn/AAAIAAcAAAAJAPr/AAAIAAcAAAAJAPv/AAAIAAcAAAAJAPz/AAAEAAAAAAAJAP3/AAAHAAIAAAAJAP7/AAAJAAIAAAAKAOz/AAAHAAIAAAAKAO3/AAAJAAEAAAAKAO7/AAAIAAcAAAAKAO//AAAIAAcAAAAKAPD/AAAIAAcAAAAKAPH/AAAEAAAAAAAKAPL/AAADAAEAAAAKAPP/AAACAAMAAAAKAPT/AAADAAQAAAAKAPX/AAAIAAcAAAAKAPb/AAAIAAcAAAAKAPf/AAAIAAcAAAAKAPj/AAAIAAcAAAAKAPn/AAAIAAcAAAAKAPr/AAAIAAcAAAAKAPv/AAAIAAcAAAAKAPz/AAAEAAAAAAAKAP3/AAAIAAAAAAAKAP7/AAAHAAAAAAALAOz/AAAJAAAAAAALAO3/AAAGAAIAAAALAO7/AAAIAAcAAAALAO//AAAIAAcAAAALAPD/AAAIAAcAAAALAPH/AAABAAAAAAALAPL/AAADAAEAAAALAPP/AAADAAMAAAALAPT/AAADAAQAAAALAPX/AAAIAAcAAAALAPb/AAAIAAcAAAALAPf/AAAIAAcAAAALAPj/AAAIAAcAAAALAPn/AAAIAAcAAAALAPr/AAAIAAcAAAALAPv/AAAIAAcAAAALAPz/AAADAAAAAAALAP3/AAAGAAAAAAALAP7/AAAJAAIAAAAMAOz/AAAIAAIAAAAMAO3/AAAIAAIAAAAMAO7/AAAFAAEAAAAMAO//AAAAAAEAAAAMAPD/AAAAAAMAAAAMAPH/AAAEAAAAAAAMAPL/AAADAAEAAAAMAPP/AAACAAMAAAAMAPT/AAADAAUAAAAMAPX/AAAAAAEAAAAMAPb/AAAAAAIAAAAMAPf/AAAAAAIAAAAMAPj/AAAAAAIAAAAMAPn/AAAAAAMAAAAMAPr/AAAAAAMAAAAMAPv/AAAAAAMAAAAMAPz/AAACAAAAAAAMAP3/AAAJAAIAAAAMAP7/AAAGAAAAAAANAOz/AAAIAAIAAAANAO3/AAAIAAAAAAANAO7/AAABAAIAAAANAO//AAABAAIAAAANAPD/AAABAAIAAAANAPH/AAABAAIAAAANAPL/AAAJAAAAAAANAPP/AAAHAAIAAAANAPT/AAABAAIAAAANAPX/AAABAAIAAAANAPb/AAABAAIAAAANAPf/AAABAAIAAAANAPj/AAABAAIAAAANAPn/AAABAAIAAAANAPr/AAABAAIAAAANAPv/AAABAAIAAAANAPz/AAABAAIAAAANAP3/AAAGAAIAAAANAP7/AAAGAAEAAAAOAOz/AAAGAAAAAAAOAO3/AAAGAAAAAAAOAO7/AAAEAAIAAAAOAO//AAAEAAIAAAAOAPD/AAAEAAIAAAAOAPH/AAAEAAIAAAAOAPL/AAAEAAIAAAAOAPP/AAAEAAIAAAAOAPT/AAAGAAAAAAAOAPX/AAAIAAAAAAAOAPb/AAAEAAIAAAAOAPf/AAAEAAIAAAAOAPj/AAAEAAIAAAAOAPn/AAAEAAIAAAAOAPr/AAAEAAIAAAAOAPv/AAAEAAIAAAAOAPz/AAAEAAIAAAAOAP3/AAAJAAIAAAAOAP7/AAAIAAAAAAAPAOz/AAAHAAIAAAAPAO3/AAAIAAEAAAAPAO7/AAAFAAIAAAAPAO//AAAFAAEAAAAPAPD/AAAFAAIAAAAPAPH/AAAFAAEAAAAPAPL/AAAFAAEAAAAPAPP/AAABAAAAAAAPAPT/AAADAAEAAAAPAPX/AAACAAMAAAAPAPb/AAAAAAUAAAAPAPf/AAAFAAIAAAAPAPj/AAAFAAEAAAAPAPn/AAAFAAIAAAAPAPr/AAAFAAIAAAAPAPv/AAAFAAEAAAAPAPz/AAAFAAEAAAAPAP3/AAAGAAAAAAAPAP7/AAAIAAIAAAAQAOz/AAAGAAIAAAAQAO3/AAAIAAAAAAAQAO7/AAAIAAcAAAAQAO//AAAIAAcAAAAQAPD/AAAIAAcAAAAQAPH/AAAIAAcAAAAQAPL/AAAIAAcAAAAQAPP/AAACAAAAAAAQAPT/AAADAAEAAAAQAPX/AAADAAMAAAAQAPb/AAABAAQAAAAQAPf/AAAIAAcAAAAQAPj/AAAIAAcAAAAQAPn/AAAIAAcAAAAQAPr/AAAIAAcAAAAQAPv/AAAIAAcAAAAQAPz/AAAIAAcAAAAQAP3/AAAIAAIAAAAQAP7/AAAJAAAAAAARAOz/AAAGAAIAAAARAO3/AAAJAAEAAAARAO7/AAAIAAcAAAARAO//AAAIAAcAAAARAPD/AAAIAAcAAAARAPH/AAAIAAcAAAARAPL/AAAIAAcAAAARAPP/AAADAAAAAAARAPT/AAACAAEAAAARAPX/AAACAAMAAAARAPb/AAAEAAQAAAARAPf/AAAIAAcAAAARAPj/AAAIAAcAAAARAPn/AAAIAAcAAAARAPr/AAAIAAcAAAARAPv/AAAIAAcAAAARAPz/AAAIAAcAAAARAP3/AAAJAAAAAAARAP7/AAAHAAEAAAASAOz/AAAJAAAAAAASAO3/AAAGAAAAAAASAO7/AAAAAAIAAAASAO//AAAAAAMAAAASAPD/AAAAAAIAAAASAPH/AAAAAAIAAAASAPL/AAAAAAMAAAASAPP/AAABAAAAAAASAPT/AAADAAEAAAASAPX/AAADAAMAAAASAPb/AAADAAQAAAASAPf/AAAIAAcAAAASAPj/AAAIAAcAAAASAPn/AAAIAAcAAAASAPr/AAAIAAcAAAASAPv/AAAIAAcAAAASAPz/AAAIAAcAAAASAP3/AAAHAAAAAAASAP7/AAAIAAEAAAATAOz/AAAHAAIAAAATAO3/AAAIAAIAAAATAO7/AAAJAAEAAAATAO//AAAHAAEAAAATAPD/AAAHAAAAAAATAPH/AAAGAAEAAAATAPL/AAAIAAIAAAATAPP/AAAIAAAAAAATAPT/AAAIAAAAAAATAPX/AAADAAMAAAATAPb/AAABAAQAAAATAPf/AAAIAAcAAAATAPj/AAAIAAcAAAATAPn/AAAIAAcAAAATAPr/AAAIAAcAAAATAPv/AAAIAAcAAAATAPz/AAAIAAcAAAATAP3/AAAHAAIAAAATAP7/AAAJAAAAAAAUAOz/AAAHAAIAAAAUAO3/AAAHAAAAAAAUAO7/AAAIAAAAAAAUAO//AAAGAAAAAAAUAPD/AAAJAAAAAAAUAPH/AAAGAAIAAAAUAPL/AAAGAAIAAAAUAPP/AAAHAAEAAAAUAPT/AAAHAAEAAAAUAPX/AAACAAMAAAAUAPb/AAACAAQAAAAUAPf/AAAIAAcAAAAUAPj/AAAIAAcAAAAUAPn/AAAIAAcAAAAUAPr/AAAIAAcAAAAUAPv/AAAIAAcAAAAUAPz/AAAIAAcAAAAUAP3/AAAHAAIAAAAUAP7/AAAJAAAAAAAVAOz/AAAIAAEAAAAVAO3/AAAGAAAAAAAVAO7/AAAFAAEAAAAVAO//AAAFAAIAAAAVAPD/AAAFAAMAAAAVAPH/AAAFAAEAAAAVAPL/AAAFAAEAAAAVAPP/AAABAAAAAAAVAPT/AAACAAEAAAAVAPX/AAADAAMAAAAVAPb/AAACAAQAAAAVAPf/AAAIAAcAAAAVAPj/AAAIAAcAAAAVAPn/AAAIAAcAAAAVAPr/AAAIAAcAAAAVAPv/AAAIAAcAAAAVAPz/AAAIAAcAAAAVAP3/AAAGAAAAAAAVAP7/AAAHAAEAAAAWAOz/AAAHAAAAAAAWAO3/AAAJAAAAAAAWAO7/AAAIAAcAAAAWAO//AAAIAAcAAAAWAPD/AAAIAAcAAAAWAPH/AAAIAAcAAAAWAPL/AAAIAAcAAAAWAPP/AAACAAAAAAAWAPT/AAACAAEAAAAWAPX/AAACAAMAAAAWAPb/AAACAAQAAAAWAPf/AAAIAAcAAAAWAPj/AAAIAAcAAAAWAPn/AAAIAAcAAAAWAPr/AAAIAAcAAAAWAPv/AAAIAAcAAAAWAPz/AAAIAAcAAAAWAP3/AAAIAAEAAAAWAP7/AAAJAAEAAAAXAOz/AAAIAAIAAAAXAO3/AAAJAAIAAAAXAO7/AAAIAAcAAAAXAO//AAAIAAcAAAAXAPD/AAAIAAcAAAAXAPH/AAAIAAcAAAAXAPL/AAAIAAcAAAAXAPP/AAAEAAAAAAAXAPT/AAADAAEAAAAXAPX/AAACAAMAAAAXAPb/AAAEAAQAAAAXAPf/AAAIAAcAAAAXAPj/AAAIAAcAAAAXAPn/AAAIAAcAAAAXAPr/AAAIAAcAAAAXAPv/AAAIAAcAAAAXAPz/AAAIAAcAAAAXAP3/AAAGAAIAAAAXAP7/AAAIAAAAAAAYAOz/AAAGAAEAAAAYAO3/AAAIAAAAAAAYAO7/AAAIAAcAAAAYAO//AAAIAAcAAAAYAPD/AAAIAAcAAAAYAPH/AAAIAAcAAAAYAPL/AAAIAAcAAAAYAPP/AAABAAAAAAAYAPT/AAADAAEAAAAYAPX/AAACAAMAAAAYAPb/AAAEAAQAAAAYAPf/AAAIAAcAAAAYAPj/AAAIAAcAAAAYAPn/AAAIAAcAAAAYAPr/AAAIAAcAAAAYAPv/AAAIAAcAAAAYAPz/AAAIAAcAAAAYAP3/AAAHAAIAAAAYAP7/AAAJAAIAAAAZAOz/AAAHAAEAAAAZAO3/AAAIAAEAAAAZAO7/AAAJAAAAAAAZAO//AAAGAAEAAAAZAPD/AAAHAAIAAAAZAPH/AAAHAAIAAAAZAPL/AAAJAAEAAAAZAPP/AAAGAAAAAAAZAPT/AAAHAAAAAAAZAPX/AAAJAAIAAAAZAPb/AAAGAAIAAAAZAPf/AAAHAAIAAAAZAPj/AAAGAAAAAAAZAPn/AAAGAAEAAAAZAPr/AAAJAAIAAAAZAPv/AAAHAAEAAAAZAPz/AAAHAAIAAAAZAP3/AAAJAAAAAAAZAP7/AAAGAAEAAAAaAOz/AAAHAAEAAAAaAO3/AAAHAAEAAAAaAO7/AAAHAAAAAAAaAO//AAAIAAAAAAAaAPD/AAAIAAIAAAAaAPH/AAAJAAEAAAAaAPL/AAAGAAIAAAAaAPP/AAAJAAIAAAAaAPT/AAAGAAAAAAAaAPX/AAAHAAAAAAAaAPb/AAAJAAEAAAAaAPf/AAAGAAIAAAAaAPj/AAAJAAIAAAAaAPn/AAAJAAIAAAAaAPr/AAAHAAEAAAAaAPv/AAAHAAAAAAAaAPz/AAAIAAEAAAAaAP3/AAAIAAEAAAAaAP7/AAAJAAIAAAA=")
+tile_set = SubResource("TileSet_fpun6")
 
 [node name="Player" parent="." instance=ExtResource("1_2q6dc")]
 
@@ -29,6 +310,7 @@ position = Vector2(500, 0)
 rotates = false
 
 [node name="Enemy" parent="Path2D/PathFollow2D" instance=ExtResource("3_w8frs")]
+position = Vector2(622, -257)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
 position = Vector2(700, 100)
@@ -40,3 +322,35 @@ texture = ExtResource("2_w7c3h")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
 position = Vector2(1, -0.5)
 shape = SubResource("RectangleShape2D_w8frs")
+
+[node name="RepairUI" parent="." instance=ExtResource("4_mx8sn")]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.5409905, 0.5409905, 0.5409905, 1)
+
+[node name="NavPoints" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Entrance" type="Marker2D" parent="NavPoints"]
+position = Vector2(1119, -248)
+
+[node name="Main" type="Marker2D" parent="NavPoints"]
+position = Vector2(1115, -879)
+
+[node name="UpperMain" type="Marker2D" parent="NavPoints"]
+position = Vector2(1115, -1040)
+
+[node name="Left" type="Marker2D" parent="NavPoints"]
+position = Vector2(748, -1043)
+
+[node name="MidUp" type="Marker2D" parent="NavPoints"]
+position = Vector2(1115, -1365)
+
+[node name="Right" type="Marker2D" parent="NavPoints"]
+position = Vector2(1597, -880)
+
+[node name="RightUp" type="Marker2D" parent="NavPoints"]
+position = Vector2(1595, -1362)
+
+[node name="StepContainer" type="Node2D" parent="."]
+unique_name_in_owner = true

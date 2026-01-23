@@ -1,0 +1,21 @@
+[gd_scene load_steps=2 format=3 uid="uid://c33ebctxmf532"]
+
+[ext_resource type="Script" uid="uid://o8cub01halwh" path="res://scripts/repairs/wires.gd" id="1_sql7o"]
+
+[node name="Wires" type="VBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+script = ExtResource("1_sql7o")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 2
+
+[node name="Button2" type="Button" parent="."]
+layout_mode = 2
+
+[node name="Button3" type="Button" parent="."]
+layout_mode = 2

@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://caufk2rfd1ho3"]
+
+[ext_resource type="Script" uid="uid://bn65jc7nud44q" path="res://scripts/repair_ui.gd" id="1_5m6xo"]
+[ext_resource type="PackedScene" uid="uid://7oixqsp8in3a" path="res://scenes/manual.tscn" id="1_7qrqv"]
+
+[node name="RepairUI" type="CanvasLayer"]
+visible = false
+script = ExtResource("1_5m6xo")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="Control"]
+layout_mode = 0
+offset_right = 1159.0
+offset_bottom = 651.0
+color = Color(0, 0, 0, 0.47058824)
+
+[node name="Manual" parent="Control" instance=ExtResource("1_7qrqv")]
+layout_mode = 0
